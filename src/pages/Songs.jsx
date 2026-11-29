@@ -230,6 +230,7 @@ function SongModal({ song, albums, defaultAlbum, nextPos, onClose, onSaved }) {
               title: base.title || link.trim(),
               artist: base.artist || "Tanpa artist",
               file_url: link.trim(),
+              source_url: link.trim(),
               file_path: null,
               position: nextPos,
               download_status: "failed",
