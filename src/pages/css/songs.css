@@ -699,3 +699,64 @@
     opacity: 0.5;
     pointer-events: none;
 }
+
+/* ====== BARU: popup menu lagu (tablet & HP) ======
+   Tempel di BAGIAN PALING BAWAH songs.css (atau albums.css). */
+
+/* layar besar: wrapper tidak mengubah layout, tombol tetap seperti semula */
+.song-actions { display: contents; }
+.song-more { display: none; position: relative; flex: 0 0 auto; }
+
+.song-more-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.song-more-btn:hover { background: rgba(0, 0, 0, 0.07); }
+
+.song-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 30;
+  min-width: 150px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 10px;
+  background: #fffdf6;
+  color: #3a2f22;
+  border: 1px solid rgba(120, 90, 50, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.song-menu.up { top: auto; bottom: 100%; }
+
+.song-menu button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.song-menu button:hover:not(:disabled) { background: rgba(0, 0, 0, 0.07); }
+.song-menu button:disabled { opacity: 0.45; cursor: not-allowed; }
+.song-menu button.danger { color: #a13d2b; }
+
+/* kartu yang menunya terbuka dinaikkan agar tidak tertutup kartu lain */
+.song-card:has(.song-menu) { z-index: 5; }
+
+/* tablet & HP */
+@media (max-width: 900px) {
+  .song-actions { display: none; }
+  .song-more { display: block; }
+}

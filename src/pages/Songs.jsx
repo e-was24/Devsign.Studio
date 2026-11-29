@@ -8,7 +8,7 @@ import "./css/songs.css"; // gaya modal, kartu lagu, dan pemutar
 import "./css/albums.css"; // rak album, sampul, lirik
 import "../components/css/Themes.css"; // BARU: tema halaman album
 import "../components/css/Queue.css"; // BARU: antrean lagu
-import "../components/css/grove.css"
+import "../components/css/grove.css";
 import { IconFileNote, IconLink, IconUpload, IconTrash } from "./icon/ico";
 import QueuePanel from "../components/QueuePanel"; // BARU
 import { ThemeSheet, ThemeDeco } from "../components/ThemeSheet"; // BARU
@@ -262,7 +262,9 @@ function SongModal({ song, albums, defaultAlbum, nextPos, onClose, onSaved }) {
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder={autoFill ? "Kosongkan untuk isi otomatis" : "Judul lagu"}
+              placeholder={
+                autoFill ? "Kosongkan untuk isi otomatis" : "Judul lagu"
+              }
             />
           </label>
           <label>
@@ -270,7 +272,9 @@ function SongModal({ song, albums, defaultAlbum, nextPos, onClose, onSaved }) {
             <input
               value={artist}
               onChange={(e) => setArtist(e.target.value)}
-              placeholder={autoFill ? "Kosongkan untuk isi otomatis" : "Nama artist"}
+              placeholder={
+                autoFill ? "Kosongkan untuk isi otomatis" : "Nama artist"
+              }
             />
           </label>
           <label>
@@ -412,6 +416,7 @@ export default function Songs() {
   const [deletingId, setDeletingId] = useState(null);
   const [dragId, setDragId] = useState(null);
   const [overId, setOverId] = useState(null);
+  const [menuId, setMenuId] = useState(null); // BARU: id lagu yang popup menu ⋮-nya terbuka
   const cardRefs = useRef([]),
     dragFrom = useRef(null),
     dragTo = useRef(null);
@@ -420,7 +425,7 @@ export default function Songs() {
   const { currentSong, isPlaying, playSong, role } = useConnect();
   const palet = (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,22q-2.05,0-3.88-0.79Q6.3,20.43 4.94,19.06Q3.58,17.7 2.79,15.88T2,12Q2,9.92 2.81,8.1q0.81-1.83 2.2-3.17Q6.4,3.57 8.25,2.79T12.2,2q2,0 3.78,0.69t3.11,1.9t2.13,2.88Q22,9.13 22,11.05q0,2.88-1.75,4.41T16,17H14.15q-0.22,0-0.31,0.13T13.75,17.4q0,0.3 0.38,0.86t0.38,1.29q0,1.25-0.69,1.85T12,22Zm0-10ZM7.58,12.58Q8,12.15 8,11.5T7.58,10.43T6.5,10T5.43,10.43T5,11.5t0.43,1.07T6.5,13t1.08-0.43Zm3-4Q11,8.15 11,7.5T10.58,6.43T9.5,6T8.43,6.43T8,7.5T8.43,8.57T9.5,9t1.08-0.43Zm5,0Q16,8.15 16,7.5T15.58,6.43T14.5,6T13.43,6.43T13,7.5t0.43,1.07T14.5,9t1.08-0.43Zm3,4Q19,12.15 19,11.5t-0.43-1.08T17.5,10t-1.07,0.42T16,11.5t0.43,1.07T17.5,13t1.07-0.43ZM12,20q0.23,0 0.36-0.13t0.14-0.32q0-0.35-0.38-0.82T11.75,17.3q0-1.05 0.73-1.68T14.25,15H16q1.65,0 2.82-0.96T20,11.05q0-3.03-2.31-5.04T12.2,4Q8.8,4 6.4,6.32T4,12q0,3.32 2.34,5.66T12,20Z"/></svg>
-  )
+  );
 
   useEffect(() => {
     (async () => {
@@ -453,6 +458,16 @@ export default function Songs() {
     }, 3000);
     return () => clearInterval(t);
   }, [songs]);
+
+  // BARU: tutup popup menu lagu saat klik di luar menu
+  useEffect(() => {
+    if (menuId === null) return;
+    const close = (e) => {
+      if (!e.target.closest(".song-more")) setMenuId(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menuId]);
 
   const album =
     typeof open === "number"
@@ -525,6 +540,7 @@ export default function Songs() {
   useEffect(() => {
     setThemeSheet(false);
     setDraft(null);
+    setMenuId(null);
   }, [open]);
   // salin tema ke <html> supaya elemen di luar halaman ini (mis. tombol akses tamu) ikut bertema
   useEffect(() => {
@@ -678,7 +694,9 @@ export default function Songs() {
           album && active.theme !== "default" ? active.theme : undefined
         }
         data-card={
-          album && active.theme === "custom" ? active.custom.cardStyle : undefined
+          album && active.theme === "custom"
+            ? active.custom.cardStyle
+            : undefined
         }
         style={album ? themeStyle(active) : undefined}
       >
@@ -783,6 +801,28 @@ export default function Songs() {
               {tracks.map((s, i) => {
                 const active = currentSong?.id === s.id;
                 const queued = queueIds.includes(s.id);
+                // BARU: daftar aksi, dipakai bersama oleh tombol (layar besar) dan popup menu (tablet/HP)
+                const acts = [
+                  {
+                    key: "lyr",
+                    label: s.lyrics ? "Lirik" : "+ Lirik",
+                    has: !!s.lyrics,
+                    onClick: () => (s.lyrics ? setLyricsOf(s) : setSongForm(s)),
+                  },
+                  { key: "edit", label: "Ubah", onClick: () => setSongForm(s) },
+                  {
+                    key: "queue",
+                    label: queued ? "⤴ Berikutnya" : "+ Antre",
+                    disabled: notReady(s),
+                    title: queued
+                      ? "Pindah ke urutan berikutnya"
+                      : "Tambah ke antrean",
+                    onClick: () =>
+                      queued ? playNextInQueue(s) : addToQueue(s),
+                  },
+                ];
+                // lagu paling bawah: popup dibuka ke atas supaya tidak keluar layar
+                const openUp = tracks.length > 2 && i >= tracks.length - 2;
                 return (
                   <li
                     key={s.id}
@@ -819,41 +859,74 @@ export default function Songs() {
                       error={s.download_error}
                       onRetry={() => retryDownload(s)}
                     />
-                    <button
-                      className={"al-lyr" + (s.lyrics ? " has" : "")}
-                      onClick={() =>
-                        s.lyrics ? setLyricsOf(s) : setSongForm(s)
-                      }
-                    >
-                      {s.lyrics ? "Lirik" : "+ Lirik"}
-                    </button>
-                    <button className="al-lyr" onClick={() => setSongForm(s)}>
-                      Ubah
-                    </button>
-                    {/* BARU: antrean */}
-                    <button
-                      className="al-lyr"
-                      disabled={notReady(s)}
-                      onClick={() =>
-                        queued ? playNextInQueue(s) : addToQueue(s)
-                      }
-                      title={
-                        queued
-                          ? "Pindah ke urutan berikutnya"
-                          : "Tambah ke antrean"
-                      }
-                    >
-                      {queued ? "⤴ Berikutnya" : "+ Antre"}
-                    </button>
-                    <button
-                      className="song-delete"
-                      onClick={() => deleteSong(s)}
-                      disabled={deletingId === s.id}
-                      aria-label={`Hapus ${s.title}`}
-                      title="Hapus lagu"
-                    >
-                      <IconTrash />
-                    </button>
+
+                    {/* layar besar: tombol seperti biasa */}
+                    <div className="song-actions">
+                      {acts.map((a) => (
+                        <button
+                          key={a.key}
+                          className={"al-lyr" + (a.has ? " has" : "")}
+                          disabled={a.disabled}
+                          title={a.title}
+                          onClick={a.onClick}
+                        >
+                          {a.label}
+                        </button>
+                      ))}
+                      <button
+                        className="song-delete"
+                        onClick={() => deleteSong(s)}
+                        disabled={deletingId === s.id}
+                        aria-label={`Hapus ${s.title}`}
+                        title="Hapus lagu"
+                      >
+                        <IconTrash />
+                      </button>
+                    </div>
+
+                    {/* tablet / HP: popup menu */}
+                    <div className="song-more">
+                      <button
+                        className="song-more-btn"
+                        aria-label="Menu lagu"
+                        aria-haspopup="menu"
+                        aria-expanded={menuId === s.id}
+                        onClick={() => setMenuId(menuId === s.id ? null : s.id)}
+                      >
+                        ⋮
+                      </button>
+                      {menuId === s.id && (
+                        <div
+                          className={"song-menu" + (openUp ? " up" : "")}
+                          role="menu"
+                        >
+                          {acts.map((a) => (
+                            <button
+                              key={a.key}
+                              role="menuitem"
+                              disabled={a.disabled}
+                              onClick={() => {
+                                setMenuId(null);
+                                a.onClick();
+                              }}
+                            >
+                              {a.label}
+                            </button>
+                          ))}
+                          <button
+                            role="menuitem"
+                            className="danger"
+                            disabled={deletingId === s.id}
+                            onClick={() => {
+                              setMenuId(null);
+                              deleteSong(s);
+                            }}
+                          >
+                            Hapus
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </li>
                 );
               })}
@@ -875,62 +948,65 @@ export default function Songs() {
 
         {/* modal ada DI DALAM .songs-section supaya ikut tema album */}
         {albumForm && (
-        <AlbumForm
-          album={albumForm.id ? albumForm : null}
-          nextPos={
-            albums.length
-              ? Math.max(...albums.map((a) => a.position || 0)) + 1
-              : 1
-          }
-          onClose={() => setAlbumForm(null)}
-          onSaved={(row) => {
-            setAlbums((p) =>
-              p.some((a) => a.id === row.id)
-                ? p.map((a) => (a.id === row.id ? row : a))
-                : [...p, row],
-            );
-            setAlbumForm(null);
-          }}
-        />
-      )}
-      {songForm && (
-        <SongModal
-          song={songForm.id ? songForm : null}
-          albums={albums}
-          defaultAlbum={typeof open === "number" ? open : ""}
-          nextPos={nextPos}
-          onClose={() => setSongForm(null)}
-          onSaved={(row, edit) => {
-            setSongs((p) =>
-              edit ? p.map((s) => (s.id === row.id ? row : s)) : [...p, row],
-            );
-            setSongForm(null);
-          }}
-        />
-      )}
-      {lyricsOf && (
-        <div className="modal-overlay" onClick={() => setLyricsOf(null)}>
-          <div className="modal wide" onClick={(e) => e.stopPropagation()}>
-            <h3>{lyricsOf.title}</h3>
-            <p className="al-lyr-artist">by {lyricsOf.artist}</p>
-            <div className="al-lyrics">{lyricsOf.lyrics}</div>
-            <div className="modal-actions">
-              <button className="cancel-btn" onClick={() => setLyricsOf(null)}>
-                Tutup
-              </button>
-              <button
-                className="submit-btn"
-                onClick={() => {
-                  setSongForm(lyricsOf);
-                  setLyricsOf(null);
-                }}
-              >
-                Ubah lirik
-              </button>
+          <AlbumForm
+            album={albumForm.id ? albumForm : null}
+            nextPos={
+              albums.length
+                ? Math.max(...albums.map((a) => a.position || 0)) + 1
+                : 1
+            }
+            onClose={() => setAlbumForm(null)}
+            onSaved={(row) => {
+              setAlbums((p) =>
+                p.some((a) => a.id === row.id)
+                  ? p.map((a) => (a.id === row.id ? row : a))
+                  : [...p, row],
+              );
+              setAlbumForm(null);
+            }}
+          />
+        )}
+        {songForm && (
+          <SongModal
+            song={songForm.id ? songForm : null}
+            albums={albums}
+            defaultAlbum={typeof open === "number" ? open : ""}
+            nextPos={nextPos}
+            onClose={() => setSongForm(null)}
+            onSaved={(row, edit) => {
+              setSongs((p) =>
+                edit ? p.map((s) => (s.id === row.id ? row : s)) : [...p, row],
+              );
+              setSongForm(null);
+            }}
+          />
+        )}
+        {lyricsOf && (
+          <div className="modal-overlay" onClick={() => setLyricsOf(null)}>
+            <div className="modal wide" onClick={(e) => e.stopPropagation()}>
+              <h3>{lyricsOf.title}</h3>
+              <p className="al-lyr-artist">by {lyricsOf.artist}</p>
+              <div className="al-lyrics">{lyricsOf.lyrics}</div>
+              <div className="modal-actions">
+                <button
+                  className="cancel-btn"
+                  onClick={() => setLyricsOf(null)}
+                >
+                  Tutup
+                </button>
+                <button
+                  className="submit-btn"
+                  onClick={() => {
+                    setSongForm(lyricsOf);
+                    setLyricsOf(null);
+                  }}
+                >
+                  Ubah lirik
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
       {/* akhir .songs-section */}
 

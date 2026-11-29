@@ -850,3 +850,76 @@ html[data-album-theme] .guest-invite-copy:hover {
     font-size: 11px;
     color: #7a6642;
 }
+
+/* =====================================================================
+   BARU: paper lirik + popup menu lagu ikut tema (template & custom)
+   Tempel di BAGIAN PALING BAWAH Themes.css.
+   Semua warna/font/radius diambil dari variabel --t-*, jadi tema custom
+   otomatis ikut (warna Kartu, Teks, Aksen, Font, Gaya kartu).
+   ===================================================================== */
+
+/* --t-pop = warna latar OPAQUE untuk popup & paper lirik.
+   Preset yang kartunya transparan/gradien butuh nilai sendiri;
+   tema custom (dan grove) otomatis memakai --t-card. */
+.songs-section[data-theme="rock"] { --t-pop: #1d1d1d; }
+.songs-section[data-theme="rnb"]  { --t-pop: #2b1650; }
+.songs-section[data-theme="y90s"] { --t-pop: #ffffff; }
+.songs-section[data-theme="y2k"]  { --t-pop: #eaf1ff; }
+
+/* ---------- popup menu ⋮ ---------- */
+.songs-section[data-theme] .song-more-btn {
+    color: var(--t-text);
+}
+.songs-section[data-theme] .song-more-btn:hover {
+    background: color-mix(in srgb, var(--t-accent) 22%, transparent);
+}
+.songs-section[data-theme] .song-menu {
+    background: var(--t-pop, var(--t-card));
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), var(--t-card-shadow);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .song-menu button {
+    font-family: var(--t-font-title);
+    color: var(--t-text);
+    border-radius: calc(var(--t-radius) / 2);
+}
+.songs-section[data-theme] .song-menu button:hover:not(:disabled) {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+.songs-section[data-theme] .song-menu button.danger {
+    color: #e0574a;
+}
+.songs-section[data-theme] .song-menu button.danger:hover:not(:disabled) {
+    background: #e0574a;
+    color: #fff;
+}
+/* gaya kartu "tape" (custom): popup ikut tampil seperti kertas */
+.songs-section[data-card="tape"] .song-menu {
+    border-style: dashed;
+}
+
+/* ---------- paper lirik ---------- */
+.songs-section[data-theme] .al-lyrics {
+    background: var(--t-pop, var(--t-card));
+    background-image: none;
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-text) 8%, transparent);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .al-lyrics::selection {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+.songs-section[data-card="tape"] .al-lyrics {
+    border-style: dashed;
+}
+/* scrollbar paper lirik ikut aksen */
+.songs-section[data-theme] .al-lyrics {
+    scrollbar-color: var(--t-accent) transparent;
+}
