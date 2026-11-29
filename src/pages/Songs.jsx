@@ -6,8 +6,8 @@ import { ConnectButton } from "../context/ConnectPanel";
 import { importSong, retrySong } from "../api/downloader"; // backend downloader
 import "./css/songs.css"; // gaya modal, kartu lagu, dan pemutar
 import "./css/albums.css"; // rak album, sampul, lirik
-import "../components/css/themes.css"; // BARU: tema halaman album
-import "../components/css/queue.css"; // BARU: antrean lagu
+import "../components/css/Themes.css"; // BARU: tema halaman album
+import "../components/css/Queue.css"; // BARU: antrean lagu
 import "../components/css/grove.css"
 import { IconFileNote, IconLink, IconUpload, IconTrash } from "./icon/ico";
 import QueuePanel from "../components/QueuePanel"; // BARU
