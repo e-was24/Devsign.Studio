@@ -209,15 +209,39 @@ function SongModal({ song, albums, defaultAlbum, nextPos, onClose, onSaved }) {
 
       // link -> backend mengunduh audio & menyimpannya ke bucket
       if (!edit && type === "link") {
-        const row = await importSong({
-          url: link.trim(),
-          title: base.title || undefined,
-          artist: base.artist || undefined,
-          album_id: base.album_id,
-          lyrics: base.lyrics,
-        });
-        onSaved(row, false);
-        return;
+        try {
+          const row = await importSong({
+            url: link.trim(),
+            title: base.title || undefined,
+            artist: base.artist || undefined,
+            album_id: base.album_id,
+            lyrics: base.lyrics,
+          });
+          onSaved(row, false);
+          return;
+        } catch (dlErr) {
+          // FALLBACK: server unduhan tidak bisa dihubungi / belum dikonfigurasi.
+          // Tetap simpan lagunya (link jadi sumber), tandai "failed" supaya
+          // tombol ulangi unduhan muncul dan bisa dicoba lagi nanti.
+          const { data, error: insErr } = await supabase
+            .from("songs")
+            .insert({
+              ...base,
+              title: base.title || link.trim(),
+              artist: base.artist || "Tanpa artist",
+              file_url: link.trim(),
+              file_path: null,
+              position: nextPos,
+              download_status: "failed",
+              download_error:
+                dlErr?.message || "Server unduhan tidak bisa dihubungi.",
+            })
+            .select()
+            .single();
+          if (insErr) throw insErr;
+          onSaved(data, false);
+          return;
+        }
       }
 
       let q;
