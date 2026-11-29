@@ -1,7 +1,7 @@
 /* antrean: pakai variabel tema (--t-*) kalau ada, kalau tidak jatuh ke gaya scrapbook default */
 .qp-fab {
     position: fixed;
-    right: 18px;
+    left: 18px;
     bottom: 18px;
     z-index: 40;
     background: var(--t-accent, #c8a45e);
