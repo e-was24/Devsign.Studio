@@ -1,0 +1,852 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Permanent+Marker&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&family=Bungee&family=Fredoka:wght@400;600&family=Audiowide&family=Quicksand:wght@500;700&display=swap');
+
+/* =====================================================================
+   Tema halaman isi album.
+   Aktif hanya kalau .songs-section punya atribut data-theme.
+   Tanpa atribut itu (tema "Default") songs.css / albums.css tidak tersentuh.
+   Variabel: --t-bg --t-image --t-image-size --t-card --t-card-shadow
+             --t-text --t-sub --t-accent --t-accent-text --t-line
+             --t-font-title --t-font-body --t-radius
+   ===================================================================== */
+
+/* ---------- dasar (semua tema selain default) ---------- */
+.songs-section[data-theme] {
+    position: relative;
+    background-color: var(--t-bg);
+    background-image: var(--t-image, none);
+    background-size: var(--t-image-size, cover);
+    background-position: var(--t-image-pos, center);
+    background-attachment: fixed;
+    color: var(--t-text);
+    font-family: var(--t-font-body);
+}
+
+/* .songs-header SENGAJA tidak ada di sini: kalau header diberi position+z-index,
+   ia jadi stacking context dan overlay modal (fixed, z-index 50) di dalamnya
+   terkurung di level 1, lalu tertimbun .al-hero / .album. Di tema Default
+   header tidak punya aturan ini, makanya modal di sana normal. */
+.songs-section[data-theme] .al-hero,
+.songs-section[data-theme] .album,
+.songs-section[data-theme] .empty-state {
+    position: relative;
+    z-index: 1;
+}
+
+.songs-section[data-theme] .songs-header {
+    border-bottom-color: var(--t-line);
+}
+.songs-section[data-theme] .songs-header h2,
+.songs-section[data-theme] .al-hero-info h2 {
+    font-family: var(--t-font-title);
+    color: var(--t-text);
+    text-shadow: none;
+}
+.songs-section[data-theme] .upload-btn {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+    font-family: var(--t-font-title);
+    border-radius: var(--t-radius);
+}
+
+.songs-section[data-theme] .upload-btn svg {
+    fill: currentColor; /* songs.css memaksa fill #4a3826, tidak ikut tema */
+}
+
+.songs-section[data-theme] .al-count,
+.songs-section[data-theme] .al-num,
+.songs-section[data-theme] .al-lyr-artist,
+.songs-section[data-theme] .empty-state,
+.songs-section[data-theme] .song-artist {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .al-link {
+    color: var(--t-accent);
+    font-family: var(--t-font-title);
+}
+.songs-section[data-theme] .al-link.danger {
+    color: #e0574a;
+}
+.songs-section[data-theme] .al-lyr {
+    color: var(--t-text);
+    border-color: var(--t-line);
+    background: transparent;
+    font-family: var(--t-font-title);
+    border-radius: var(--t-radius);
+}
+.songs-section[data-theme] .al-lyr:hover {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+
+/* ---------- kartu lagu ---------- */
+.songs-section[data-theme] .song-card {
+    background: var(--t-card);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: var(--t-card-shadow);
+}
+.songs-section[data-theme]:not([data-card="tape"]) .song-card {
+    --tilt: 0deg;
+}
+.songs-section[data-theme] .song-card:hover {
+    background: var(--t-card);
+    filter: brightness(1.08);
+    transform: rotate(0deg) scale(1.01);
+}
+.songs-section[data-theme] .song-card.active {
+    background: var(--t-card);
+    box-shadow: 0 0 0 2px var(--t-accent), var(--t-card-shadow);
+}
+.songs-section[data-theme] .song-card::before,
+.songs-section[data-theme] .song-card::after {
+    display: none; /* selotip hanya untuk gaya "tape" */
+}
+.songs-section[data-theme] .song-title {
+    font-family: var(--t-font-title);
+    color: var(--t-text);
+}
+.songs-section[data-theme] .drag-handle {
+    color: var(--t-sub);
+}
+.songs-section[data-theme] .song-delete {
+    color: var(--t-sub);
+}
+.songs-section[data-theme] .song-cover {
+    background: var(--t-accent);
+    border-color: var(--t-card);
+    border-radius: var(--t-radius);
+}
+.songs-section[data-theme] .cover-icon {
+    filter: none;
+}
+
+/* ---------- ROCK ---------- */
+.songs-section[data-theme="rock"],
+html[data-album-theme="rock"] {
+    --t-bg: #121212;
+    --t-image:
+        radial-gradient(ellipse at top, rgba(209, 31, 47, 0.28), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px);
+    --t-card: #1d1d1d;
+    --t-card-shadow: 0 3px 0 #000;
+    --t-text: #f2f2f2;
+    --t-sub: #9a9a9a;
+    --t-accent: #d11f2f;
+    --t-accent-text: #ffffff;
+    --t-line: #3a3a3a;
+    --t-field: #101010;
+    --t-font-title: 'Permanent Marker', cursive;
+    --t-font-body: 'Oswald', sans-serif;
+    --t-radius: 0px;
+}
+.songs-section[data-theme="rock"] .song-card {
+    border-left: 4px solid var(--t-accent);
+}
+.songs-section[data-theme="rock"] .songs-header {
+    border-bottom-style: solid;
+    border-bottom-width: 3px;
+}
+
+/* ---------- R&B ---------- */
+.songs-section[data-theme="rnb"],
+html[data-album-theme="rnb"] {
+    --t-bg: #1a0b2e;
+    --t-image:
+        radial-gradient(circle at 15% 0%, rgba(255, 196, 87, 0.25), transparent 50%),
+        radial-gradient(circle at 90% 100%, rgba(168, 85, 247, 0.38), transparent 55%),
+        linear-gradient(160deg, #1a0b2e, #2d1250 60%, #12061f);
+    --t-card: rgba(255, 255, 255, 0.07);
+    --t-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --t-text: #fbefe0;
+    --t-sub: #c9a8e8;
+    --t-accent: #e8b04a;
+    --t-accent-text: #2a1240;
+    --t-line: rgba(232, 176, 74, 0.3);
+    --t-field: rgba(255, 255, 255, 0.08);
+    --t-font-title: 'Playfair Display', serif;
+    --t-font-body: 'Montserrat', sans-serif;
+    --t-radius: 14px;
+}
+.songs-section[data-theme="rnb"] .song-card {
+    backdrop-filter: blur(6px);
+}
+.songs-section[data-theme="rnb"] .song-card.active {
+    box-shadow: 0 0 18px rgba(232, 176, 74, 0.55), var(--t-card-shadow);
+}
+
+/* ---------- 90s ---------- */
+.songs-section[data-theme="y90s"],
+html[data-album-theme="y90s"] {
+    --t-bg: #fff8e7;
+    --t-image:
+        radial-gradient(circle at 12px 12px, #ff6fb1 3px, transparent 4px),
+        radial-gradient(circle at 36px 36px, #29c7c1 3px, transparent 4px);
+    --t-image-size: 48px 48px;
+    --t-card: #ffffff;
+    --t-card-shadow: 5px 5px 0 #1b1b3a;
+    --t-text: #1b1b3a;
+    --t-sub: #6a4fb3;
+    --t-accent: #ff6fb1;
+    --t-accent-text: #1b1b3a;
+    --t-line: #1b1b3a;
+    --t-field: #fff8e7;
+    --t-font-title: 'Bungee', cursive;
+    --t-font-body: 'Fredoka', sans-serif;
+    --t-radius: 6px;
+}
+.songs-section[data-theme="y90s"] .song-card {
+    border-width: 3px;
+}
+.songs-section[data-theme="y90s"] .upload-btn {
+    box-shadow: 3px 3px 0 #1b1b3a;
+}
+
+/* ---------- 2000s (Y2K) ---------- */
+.songs-section[data-theme="y2k"],
+html[data-album-theme="y2k"] {
+    --t-bg: #dfe9ff;
+    --t-image:
+        radial-gradient(circle at 70% 25%, #fff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.9), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(255, 182, 230, 0.6), transparent 45%),
+        linear-gradient(135deg, #cfe0ff, #f5d9ff 55%, #d4f5ff);
+    --t-image-size: 90px 90px, cover, cover, cover;
+    --t-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(214, 228, 255, 0.88));
+    --t-card-shadow: 0 4px 14px rgba(90, 110, 200, 0.35), inset 0 1px 0 #fff;
+    --t-text: #2b2f6b;
+    --t-sub: #6b72c4;
+    --t-accent: #ff5ec4;
+    --t-accent-text: #ffffff;
+    --t-line: #ffffff;
+    --t-field: rgba(255, 255, 255, 0.75);
+    --t-font-title: 'Audiowide', cursive;
+    --t-font-body: 'Quicksand', sans-serif;
+    --t-radius: 18px;
+}
+.songs-section[data-theme="y2k"] .upload-btn {
+    background: linear-gradient(180deg, #ff9be0, #ff5ec4);
+    box-shadow: 0 2px 8px rgba(255, 94, 196, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- CUSTOM ---------- */
+/* warna/font diisi lewat style inline dari themes.js; gaya kartu lewat data-card */
+.songs-section[data-card="tape"] .song-card::before,
+.songs-section[data-card="tape"] .song-card::after {
+    display: block;
+}
+.songs-section[data-theme="custom"] .song-card {
+    border-color: transparent;
+}
+
+/* ---------- modal (tambah/ubah lagu, album, lirik): ikut tema ---------- */
+/* modal dirender di dalam .songs-section, jadi mewarisi variabel --t-* */
+.songs-section[data-theme] .modal-overlay {
+    background: rgba(0, 0, 0, 0.65);
+}
+.songs-section[data-theme] .modal,
+.songs-section[data-theme] .player-modal {
+    background: var(--t-card);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), var(--t-card-shadow);
+    transform: none;
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .modal::before,
+.songs-section[data-theme] .player-modal::before {
+    display: none; /* selotip hanya untuk gaya "tape" */
+}
+.songs-section[data-card="tape"] .modal::before,
+.songs-section[data-card="tape"] .player-modal::before {
+    display: block;
+}
+.songs-section[data-theme] .modal h3 {
+    font-family: var(--t-font-title);
+    color: var(--t-text);
+}
+.songs-section[data-theme] .modal label {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .modal input,
+.songs-section[data-theme] .modal select,
+.songs-section[data-theme] .modal textarea {
+    background: var(--t-field);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .modal input::placeholder,
+.songs-section[data-theme] .modal textarea::placeholder {
+    color: var(--t-sub);
+    opacity: 0.7;
+}
+.songs-section[data-theme] .modal input:focus,
+.songs-section[data-theme] .modal select:focus,
+.songs-section[data-theme] .modal textarea:focus {
+    outline: none;
+    border-color: var(--t-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-accent) 30%, transparent);
+}
+.songs-section[data-theme] .modal .submit-btn {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+.songs-section[data-theme] .modal .cancel-btn {
+    color: var(--t-sub);
+    font-family: var(--t-font-title);
+}
+.songs-section[data-theme] .modal .type-option {
+    background: var(--t-field);
+    border-color: var(--t-line);
+    color: var(--t-sub);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+.songs-section[data-theme] .modal .type-option svg {
+    stroke: var(--t-sub);
+}
+.songs-section[data-theme] .modal .type-option.active {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+}
+.songs-section[data-theme] .modal .type-option.active svg {
+    stroke: var(--t-accent-text);
+}
+.songs-section[data-theme] .modal .file-input-label {
+    background: var(--t-field);
+    color: var(--t-text);
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+.songs-section[data-theme] .modal .file-input-label svg {
+    stroke: var(--t-sub);
+}
+.songs-section[data-theme] .modal .file-input-label:hover {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+.songs-section[data-theme] .modal .file-input-label:hover svg {
+    stroke: var(--t-accent-text);
+}
+.songs-section[data-theme] .modal .file-name-display,
+.songs-section[data-theme] .modal .al-hint {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+.songs-section[data-theme] .modal .al-prev {
+    background-color: var(--t-field);
+    border-color: var(--t-line);
+    color: var(--t-sub);
+}
+.songs-section[data-theme] .modal .al-lyrics {
+    color: var(--t-text);
+    font-family: var(--t-font-body);
+}
+
+/* ---------- modal "Hubungkan Perangkat" (cn-modal): ikut tema ----------
+   Modal ini dirender lewat createPortal ke document.body (lihat ConnectPanel.jsx),
+   jadi di LUAR .songs-section. Karena itu scope-nya html[data-album-theme];
+   variabel --t-* sudah disalin ke <html> oleh Songs.jsx. */
+html[data-album-theme] .cn-modal {
+    background: var(--t-card);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), var(--t-card-shadow);
+    font-family: var(--t-font-body);
+    transform: none;
+}
+html[data-album-theme] .cn-modal::before {
+    display: none; /* selotip bawaan tema default */
+}
+html[data-album-theme] .cn-modal h3 {
+    font-family: var(--t-font-title);
+    color: var(--t-text);
+}
+html[data-album-theme] .cn-modal label {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-modal input {
+    background: var(--t-field);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-modal input:focus {
+    outline: none;
+    border-color: var(--t-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-accent) 30%, transparent);
+}
+html[data-album-theme] .cn-modal .submit-btn {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-modal .cancel-btn {
+    color: var(--t-sub);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-modal .type-option {
+    background: var(--t-field);
+    border-color: var(--t-line);
+    color: var(--t-sub);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-modal .type-option svg {
+    stroke: none;
+    fill: currentColor;
+}
+html[data-album-theme] .cn-modal .type-option.active {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+}
+html[data-album-theme] .cn-sub,
+html[data-album-theme] .cn-muted {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-choice {
+    background: var(--t-field);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    color: var(--t-text);
+    box-shadow: var(--t-card-shadow);
+}
+html[data-album-theme] .cn-choice b {
+    color: var(--t-accent);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-choice span {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-choice:hover {
+    background: var(--t-field);
+    border-color: var(--t-accent);
+    filter: brightness(1.15);
+}
+html[data-album-theme] .cn-code {
+    color: var(--t-accent);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-peers {
+    border-top-color: var(--t-line);
+}
+html[data-album-theme] .cn-peers b {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-peer {
+    color: var(--t-accent);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-reader {
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+}
+/* QR sengaja dibiarkan putih supaya mudah di-scan */
+
+/* tombol "Hubungkan" di header (tetap di dalam .songs-section) */
+html[data-album-theme] .cn-btn {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+html[data-album-theme] .cn-btn.on {
+    outline-color: var(--t-accent);
+}
+
+/* ---------- dock kontrol jarak jauh ----------
+   dirender di App (di luar .songs-section), jadi pakai scope html[data-album-theme] */
+html[data-album-theme] .cn-dock {
+    background: var(--t-card);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), var(--t-card-shadow);
+}
+html[data-album-theme] .cn-dock::before {
+    display: none;
+}
+html[data-album-theme] .cn-dock-title {
+    color: var(--t-text);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-dock-sub,
+html[data-album-theme] .cn-seek {
+    color: var(--t-sub);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .cn-seek input {
+    accent-color: var(--t-accent);
+}
+html[data-album-theme] .cn-listen {
+    background: var(--t-field);
+    color: var(--t-sub);
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .cn-listen.on,
+html[data-album-theme] .cn-ctrls .cn-play {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-color: var(--t-line);
+}
+html[data-album-theme] .cn-ctrls button {
+    color: var(--t-text);
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+}
+html[data-album-theme] .cn-x {
+    color: var(--t-sub);
+}
+
+/* ---------- elemen global di luar halaman ini (tombol akses tamu) ----------
+   variabel --t-* dipasang di <html> oleh Songs.jsx selama album bertema terbuka */
+html[data-album-theme] .guest-invite-fab {
+    background: var(--t-card);
+    color: var(--t-accent);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), var(--t-card-shadow);
+}
+html[data-album-theme] .guest-invite-fab::before {
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+}
+html[data-album-theme] .guest-invite-fab:hover {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+html[data-album-theme] .guest-invite-panel {
+    background: var(--t-card);
+    color: var(--t-text);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), var(--t-card-shadow);
+}
+html[data-album-theme] .guest-invite-panel::before {
+    border-color: var(--t-line);
+    border-radius: var(--t-radius);
+}
+html[data-album-theme] .guest-invite-title {
+    color: var(--t-accent);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .guest-invite-btn {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .guest-invite-btn:hover {
+    filter: brightness(1.1);
+}
+html[data-album-theme] .guest-invite-result {
+    color: var(--t-text);
+    font-family: var(--t-font-body);
+}
+html[data-album-theme] .guest-invite-note {
+    color: var(--t-sub);
+}
+html[data-album-theme] .guest-invite-code {
+    background: var(--t-field);
+    color: var(--t-text);
+    border: 1px dashed var(--t-line);
+    border-radius: var(--t-radius);
+}
+html[data-album-theme] .guest-invite-copy {
+    border: 1px solid var(--t-line);
+    color: var(--t-sub);
+    border-radius: var(--t-radius);
+    font-family: var(--t-font-title);
+}
+html[data-album-theme] .guest-invite-copy:hover {
+    background: var(--t-accent);
+    color: var(--t-accent-text);
+}
+
+/* ---------- stiker hiasan (custom) ---------- */
+.th-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.th-deco img {
+    position: absolute;
+    width: clamp(48px, 9vw, 110px);
+    height: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+@media (max-width: 600px) {
+    .th-deco img {
+        opacity: 0.4;
+    }
+}
+
+/* ---------- panel pemilih tema (bawah layar) ---------- */
+.songs-section.th-editing {
+    padding-bottom: 64vh;
+}
+
+.th-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: #f4ecd8;
+    color: #3a2f22;
+    padding: 16px 20px 20px;
+    border-top: 2px dashed #b0a184;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+    font-family: 'Kalam', cursive;
+}
+.th-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.th-head h3 {
+    margin: 0;
+    font-family: 'Special Elite', monospace;
+    font-size: 17px;
+    font-weight: 400;
+    color: #4a3826;
+}
+.th-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.th-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+.th-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fffdf6;
+    border: 1px solid #b0a184;
+    border-radius: 3px;
+    padding: 6px 12px 6px 6px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: #7a6642;
+    cursor: pointer;
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+}
+.th-chip.active {
+    background: #c8a45e;
+    color: #3a2f22;
+    border-color: #7a5c34;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.th-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.th-custom {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #b0a184;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.th-colors {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.th-color,
+.th-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: #7a6642;
+}
+.th-color input[type="color"] {
+    width: 44px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #b0a184;
+    background: #fffdf6;
+    cursor: pointer;
+}
+.th-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.th-row select {
+    background: #fffdf6;
+    border: 1px solid #b0a184;
+    padding: 6px 8px;
+    font-family: 'Kalam', cursive;
+    color: #3a2f22;
+}
+.th-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.th-upload-row .file-input-label {
+    width: auto;
+}
+
+/* ---- penyesuaian gambar latar (auto / manual) ---- */
+.th-bgadj {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+.th-bgprev {
+    container-type: size;
+    width: 160px;
+    flex: 0 0 auto;
+    border: 3px solid #fffdf6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    background: #d8c9a3;
+    overflow: hidden;
+}
+.th-bgprev-img {
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+}
+.th-bgctl {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+.th-seg {
+    display: inline-flex;
+    align-self: flex-start;
+}
+.th-seg button {
+    background: #fffdf6;
+    border: 1px solid #b0a184;
+    padding: 6px 16px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: #7a6642;
+    cursor: pointer;
+}
+.th-seg button + button {
+    border-left: none;
+}
+.th-seg button.active {
+    background: #c8a45e;
+    color: #3a2f22;
+    border-color: #7a5c34;
+}
+.th-range {
+    display: grid;
+    grid-template-columns: 78px 1fr 46px;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: #7a6642;
+}
+.th-range input {
+    accent-color: #c8a45e;
+}
+.th-range span {
+    text-align: right;
+}
+
+.th-hint {
+    margin: 0;
+    line-height: 1.4;
+    color: #7a6642;
+}
+.th-note {
+    color: #4a3826;
+    font-style: italic;
+}
+
+.th-stickers {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.th-sticker {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #b0a184;
+    background: #fffdf6;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.th-sticker img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+.th-sticker button {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #a13d2b;
+    background: #fff;
+    color: #a13d2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+}
+.th-sticker.add {
+    flex-direction: column;
+    gap: 2px;
+    border-style: dashed;
+    cursor: pointer;
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: #7a6642;
+}

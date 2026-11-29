@@ -1,0 +1,140 @@
+/* antrean: pakai variabel tema (--t-*) kalau ada, kalau tidak jatuh ke gaya scrapbook default */
+.qp-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 40;
+    background: var(--t-accent, #c8a45e);
+    color: var(--t-accent-text, #3a2f22);
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: var(--t-font-title, 'Special Elite', monospace);
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.qp-fab:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.qp-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 70px;
+    z-index: 41;
+    width: min(340px, calc(100vw - 36px));
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--t-card, #f4ecd8);
+    color: var(--t-text, #3a2f22);
+    border: 1px solid var(--t-line, rgba(120, 90, 50, 0.35));
+    border-radius: var(--t-radius, 3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    font-family: var(--t-font-body, 'Kalam', cursive);
+}
+
+.qp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 12px 10px 14px;
+    border-bottom: 1px dashed var(--t-line, #b0a184);
+}
+.qp-head h3 {
+    margin: 0;
+    font-family: var(--t-font-title, 'Special Elite', monospace);
+    font-size: 15px;
+    font-weight: 400;
+}
+.qp-head-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.qp-btn {
+    background: transparent;
+    color: var(--t-sub, #7a6642);
+    border: 1px solid var(--t-line, #b0a184);
+    border-radius: 3px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--t-font-title, 'Special Elite', monospace);
+}
+.qp-btn:hover:not(:disabled) {
+    background: var(--t-accent, #c8a45e);
+    color: var(--t-accent-text, #3a2f22);
+}
+.qp-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.qp-empty {
+    padding: 18px 14px;
+    margin: 0;
+    text-align: center;
+    font-style: italic;
+    color: var(--t-sub, #7a6642);
+}
+
+.qp-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+}
+.qp-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 3px;
+}
+.qp-item.active {
+    outline: 1px solid var(--t-accent, #c8a45e);
+    background: rgba(128, 128, 128, 0.12);
+}
+.qp-play {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--t-accent, #c8a45e);
+    color: var(--t-accent-text, #3a2f22);
+    cursor: pointer;
+    font-size: 12px;
+}
+.qp-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.qp-title,
+.qp-artist {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.qp-title {
+    font-family: var(--t-font-title, 'Special Elite', monospace);
+    font-size: 13px;
+}
+.qp-artist {
+    font-size: 12px;
+    color: var(--t-sub, #7a6642);
+}
+
+/* saat panel tema terbuka, sembunyikan antrean supaya tidak bertabrakan */
+.th-editing .qp-fab,
+.th-editing .qp-panel {
+    display: none;
+}

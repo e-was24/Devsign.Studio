@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { QRCodeSVG } from "qrcode.react";
 import { useConnect } from "../context/ConnectContext";
 import "./Connect.css";
@@ -199,12 +200,15 @@ export function ConnectModal({ onClose }) {
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal cn-modal" onClick={(e) => e.stopPropagation()}>
-        <h3>Hubungkan Perangkat</h3>
-        {body}
-      </div>
-    </div>
+    createPortal(
+      <div className="modal-overlay" onClick={onClose}>
+        <div className="modal cn-modal" onClick={(e) => e.stopPropagation()}>
+          <h3>Hubungkan Perangkat</h3>
+          {body}
+        </div>
+      </div>,
+      document.body,
+    )
   );
 }
 

@@ -46,6 +46,16 @@
     cursor: pointer;
     box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5em;
+    height: 40px;
+}
+
+.upload-btn svg{
+    fill: #4a3826;
+    scale: .8;
 }
 
 .upload-btn:hover {
