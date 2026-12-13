@@ -11,8 +11,12 @@ import GuestInviteButton from "../components/GuestInviteButton";
 import OpenMusikArea from "../components/OpenMusikArea";
 import PhotoBoothArea from "../components/OpenPhotoBooth";
 import OpenCalenderArea from "../components/OpenCalendar";
+import OpenEventPage from "../components/OpenEventPage";
+import WinterDecor from "../components/WinterDecor";
+import { useSeasonTheme } from "../components/seasonTheme";
 
 import "./css/journey-style.css";
+import "./css/winter-theme.css";
 
 gsap.registerPlugin(TextPlugin);
 
@@ -35,6 +39,8 @@ export default function Journey() {
   const GROUP_BOTTOM_SPACING = 55;
   const [visible, setVisible] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const theme = useSeasonTheme();
 
   async function fetchJourneys() {
     const { data, error } = await supabase
@@ -78,7 +84,7 @@ export default function Journey() {
 
   useEffect(() => {
     setVisible(!isGuestSession());
-  });
+  }, []);
 
   const yearGroups = React.useMemo(() => {
     const yearMap = new Map();
@@ -179,12 +185,20 @@ export default function Journey() {
   return (
     <div ref={container}>
       {isLoading && (
-        <div className="journey-loading-container">
+        <div
+          className={`journey-loading-container${theme === "winter" ? " theme-winter" : ""}`}
+        >
+          {theme === "winter" && <WinterDecor />}
           <img src={catLoader} alt="Loading" />
         </div>
       )}
 
-      <div className="layout-journey" ref={layoutRef}>
+      <div
+        className={`layout-journey${theme !== "default" ? ` theme-${theme}` : ""}`}
+        ref={layoutRef}
+      >
+        {theme === "winter" && <WinterDecor />}
+
         {visible && (
           <button
             className={`sidebar-toggle-btn ${sidebarOpen ? "is-open" : ""}`}
@@ -211,6 +225,8 @@ export default function Journey() {
             <GuestInviteButton onOpen={() => setSidebarOpen(false)} />
             <div className={`journey-sidebar ${sidebarOpen ? "is-open" : ""}`}>
               <div className="sidebar-actions">
+                <OpenEventPage />
+                <br />
                 <JourneyPost
                   onJourneyAdded={fetchJourneys}
                   onOpen={() => setSidebarOpen(false)}

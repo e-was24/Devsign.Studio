@@ -13,6 +13,7 @@ import { PlayerProvider } from "./context/PlayerContext";
 import { ConnectProvider } from "./context/ConnectContext";
 import { ConnectDock } from "./context/ConnectPanel";
 import MiniPlayer from "./components/MiniPlayer";
+import FirstNewYearEvent from "./newYearEvent/first/packs"
 
 import PhotoBooth from "./pages/PhotoBooth";
 import Calender from "./pages/CalendarPage";
@@ -43,6 +44,7 @@ function App() {
                   <Route path="photo-booth" element={<PhotoBooth />} />
                   <Route path="foldergallery" element={<FolderGallery />} />
                   <Route path="foldergallery/:slug" element={<FolderGallery />} />
+                  <Route path="new-year-event" element={<FirstNewYearEvent />} />
                 </Route>
               </Route>
             </Routes>

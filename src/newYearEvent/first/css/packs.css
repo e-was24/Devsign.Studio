@@ -1,0 +1,757 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+
+/* ===== tema modern: gelap, aurora, kaca ===== */
+.rc-page {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #030305;
+    z-index: 50;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif
+}
+
+.rc-stage {
+    position: relative;
+    width: min(100vw, calc(100dvh * 9 / 16));
+    height: min(100dvh, calc(100vw * 16 / 9));
+    overflow: hidden;
+    container-type: size;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    background: #08080c
+}
+
+.rc-touch {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    touch-action: manipulation
+}
+
+/* --a dan --b: warna cahaya tiap slide */
+.rc-lime {
+    --a: #34d399;
+    --b: #22d3ee
+}
+
+.rc-pink {
+    --a: #f472b6;
+    --b: #8b5cf6
+}
+
+.rc-blue {
+    --a: #3b82f6;
+    --b: #22d3ee
+}
+
+.rc-orange {
+    --a: #fb923c;
+    --b: #f43f5e
+}
+
+.rc-purple {
+    --a: #8b5cf6;
+    --b: #3b82f6
+}
+
+.rc-dark {
+    --a: #7c5cff;
+    --b: #22d3ee
+}
+
+.rc-slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #08080c;
+    color: #f5f5fa;
+    animation: rc-enter .6s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.rc-slide::before,
+.rc-slide::after {
+    content: "";
+    position: absolute;
+    width: 130cqw;
+    height: 130cqw;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: .42;
+    animation: rc-drift 9s ease-in-out infinite alternate
+}
+
+.rc-slide::before {
+    top: -70cqw;
+    left: -55cqw;
+    background: radial-gradient(closest-side, var(--a), transparent)
+}
+
+.rc-slide::after {
+    bottom: -70cqw;
+    right: -60cqw;
+    background: radial-gradient(closest-side, var(--b), transparent);
+    animation-delay: -4s
+}
+
+.rc-content {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 15cqw 7cqw 9cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5cqw;
+    text-align: center
+}
+
+.rc-content>* {
+    margin: 0;
+    animation: rc-up .7s cubic-bezier(.2, .9, .2, 1) both
+}
+
+.rc-content> :nth-child(2) {
+    animation-delay: .12s
+}
+
+.rc-content> :nth-child(3) {
+    animation-delay: .24s
+}
+
+.rc-content> :nth-child(n+4) {
+    animation-delay: .36s
+}
+
+.rc-kicker {
+    font-weight: 700;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    font-size: 3cqw;
+    color: #a9a7bd
+}
+
+.rc-huge,
+.rc-big,
+.rc-number {
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1
+}
+
+.rc-huge {
+    font-size: 21cqw
+}
+
+.rc-big {
+    font-size: 13cqw
+}
+
+.rc-number {
+    font-size: 36cqw;
+    font-variant-numeric: tabular-nums;
+    padding: 0 .05em
+}
+
+.rc-huge,
+.rc-big,
+.rc-number {
+    background: linear-gradient(135deg, #fff 30%, var(--a) 70%, var(--b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.rc-lead {
+    font-size: 5.6cqw;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.01em
+}
+
+.rc-small {
+    font-size: 3.6cqw;
+    font-weight: 500;
+    color: #a9a7bd
+}
+
+.rc-small a {
+    color: var(--b)
+}
+
+/* permukaan kaca */
+.rc-chips span,
+.rc-rank li,
+.rc-summary>div,
+.rc-btn,
+.rc-close,
+blockquote {
+    background: #ffffff0f;
+    border: 1px solid #ffffff1f;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px)
+}
+
+.rc-chips {
+    display: flex;
+    gap: 3cqw
+}
+
+.rc-chips span {
+    border-radius: 99px;
+    padding: 2cqw 5cqw;
+    font-weight: 700;
+    font-size: 3.8cqw
+}
+
+.rc-stack {
+    position: relative;
+    width: 62cqw;
+    height: 68cqw;
+    margin-top: 7cqw !important
+}
+
+.rc-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5cqw;
+    border: 1px solid #ffffff33;
+    box-sizing: border-box;
+    box-shadow: 0 5cqw 12cqw #0009;
+    rotate: calc((var(--i) - 1) * 8deg)
+}
+
+.rc-bars {
+    width: 100%;
+    height: 55cqw;
+    display: flex;
+    align-items: stretch;
+    gap: 1.8cqw
+}
+
+.rc-bars div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2cqw;
+    font-weight: 700
+}
+
+.rc-bars span {
+    background: #ffffff1c;
+    border-radius: 99px;
+    min-height: 2cqw;
+    transform-origin: bottom;
+    animation: rc-grow .7s ease both
+}
+
+.rc-bars .rc-top span {
+    background: linear-gradient(var(--a), var(--b));
+    box-shadow: 0 0 6cqw var(--a)
+}
+
+.rc-bars small {
+    font-size: 2.8cqw;
+    color: #a9a7bd
+}
+
+.rc-grid {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 2cqw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr)
+}
+
+.rc-grid.rc-n1,
+.rc-grid.rc-n2 {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.rc-grid.rc-n3> :first-child {
+    grid-column: span 2
+}
+
+.rc-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5cqw;
+    background: #111118
+}
+
+.rc-backdrop,
+.rc-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+.rc-backdrop {
+    object-fit: cover;
+    filter: blur(18px) brightness(.55);
+    transform: scale(1.15)
+}
+
+.rc-media {
+    object-fit: contain
+}
+
+.rc-rank {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5cqw;
+    text-align: left
+}
+
+.rc-rank li {
+    display: flex;
+    align-items: center;
+    gap: 3.5cqw;
+    padding: 2.5cqw 4cqw;
+    border-radius: 5cqw;
+    font-weight: 700;
+    font-size: 4.2cqw;
+    animation: rc-up .6s both
+}
+
+.rc-rank b {
+    font-weight: 800;
+    font-size: 6cqw;
+    width: 6cqw;
+    color: var(--b)
+}
+
+.rc-rank img,
+.rc-rank i {
+    width: 14cqw;
+    height: 14cqw;
+    object-fit: cover;
+    border-radius: 3.5cqw;
+    background: #ffffff1c;
+    flex: none
+}
+
+.rc-rank span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.rc-rank small {
+    display: block;
+    font-weight: 500;
+    font-size: 3.2cqw;
+    color: #a9a7bd
+}
+
+blockquote {
+    margin: 0;
+    padding: 7cqw;
+    border-radius: 7cqw;
+    font-size: 5.6cqw;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 9;
+    -webkit-box-orient: vertical
+}
+
+.rc-cover {
+    width: 56cqw;
+    height: 56cqw;
+    object-fit: cover;
+    border-radius: 7cqw;
+    box-shadow: 0 5cqw 14cqw #000a
+}
+
+.rc-summary {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5cqw
+}
+
+.rc-summary>div {
+    border-radius: 4cqw;
+    padding: 3cqw
+}
+
+.rc-summary dt {
+    font-size: 3cqw;
+    font-weight: 500;
+    color: #a9a7bd
+}
+
+.rc-summary dd {
+    margin: 0;
+    font-weight: 800;
+    font-size: 5cqw;
+    overflow-wrap: anywhere
+}
+
+.rc-actions {
+    display: flex;
+    gap: 3cqw
+}
+
+.rc-btn {
+    border-radius: 99px;
+    padding: 12px 24px;
+    color: #f5f5fa;
+    font: 700 14px 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    max-width: 100%
+}
+
+.rc-btn.rc-solid {
+    background: #f5f5fa;
+    border-color: #f5f5fa;
+    color: #0b0b10;
+    box-shadow: 0 0 30px #a78bfa66
+}
+
+.rc-btn:disabled {
+    opacity: .35;
+    cursor: default;
+    box-shadow: none
+}
+
+.rc-btn option {
+    background: #14141c;
+    color: #f5f5fa
+}
+
+.rc-content progress {
+    width: 70%;
+    height: 6px;
+    accent-color: #a78bfa
+}
+
+.rc-content button,
+.rc-content select,
+.rc-content a {
+    position: relative;
+    z-index: 3;
+    pointer-events: auto
+}
+
+.rc-bars-top {
+    position: absolute;
+    z-index: 3;
+    top: 3cqw;
+    left: 4cqw;
+    right: 4cqw;
+    display: flex;
+    gap: 1.2cqw;
+    pointer-events: none
+}
+
+.rc-bars-top span {
+    flex: 1;
+    height: 3px;
+    border-radius: 4px;
+    background: #ffffff2e;
+    overflow: hidden
+}
+
+.rc-bars-top i {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0))
+}
+
+.rc-close {
+    position: absolute;
+    z-index: 3;
+    top: 7cqw;
+    right: 4cqw;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer
+}
+
+.rc-slide.rc-home {
+    animation: none
+}
+
+.rc-home .rc-content>* {
+    animation: none
+}
+
+.rc-slide.rc-next {
+    visibility: hidden
+}
+
+.rc-slide.rc-next,
+.rc-slide.rc-next * {
+    animation: none !important
+}
+
+.rc-held .rc-slide,
+.rc-held .rc-slide *,
+.rc-held .rc-slide::before,
+.rc-held .rc-slide::after {
+    animation-play-state: paused !important
+}
+
+@keyframes rc-enter {
+    from {
+        opacity: 0;
+        transform: scale(1.06);
+        filter: blur(10px)
+    }
+}
+
+@keyframes rc-up {
+    from {
+        opacity: 0;
+        transform: translateY(7cqw);
+        filter: blur(6px)
+    }
+}
+
+@keyframes rc-drift {
+    to {
+        transform: translate(14cqw, 10cqw) scale(1.12)
+    }
+}
+
+@keyframes rc-grow {
+    from {
+        transform: scaleY(0)
+    }
+}
+
+@keyframes rc-line {
+    from {
+        opacity: 0;
+        transform: scaleX(0)
+    }
+}
+
+/* ===== kilas balik ===== */
+.rc-slide.rc-film {
+    background: #000
+}
+
+.rc-slide.rc-film::before,
+.rc-slide.rc-film::after {
+    content: none
+}
+
+.rc-film .rc-content {
+    padding: 0
+}
+
+.rc-film .rc-content>.rc-reel,
+.rc-film .rc-content>.rc-opening {
+    position: absolute;
+    inset: 0
+}
+
+.rc-film .rc-content>.rc-reel {
+    animation: none
+}
+
+.rc-opening {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    background: radial-gradient(circle at 50% 50%, #1b1640, #000 70%)
+}
+
+.rc-opening span {
+    font-size: 4cqw;
+    font-weight: 500;
+    letter-spacing: .5em;
+    padding-left: .5em;
+    text-transform: uppercase;
+    color: #a9a7bd;
+    animation: rc-up .8s both
+}
+
+.rc-opening strong {
+    font-size: 19cqw;
+    font-weight: 800;
+    letter-spacing: -.05em;
+    line-height: 1;
+    background: linear-gradient(100deg, #fff 20%, #a78bfa 55%, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rc-up .8s .15s both
+}
+
+.rc-opening i {
+    width: 24cqw;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+    animation: rc-line 1.4s .4s both
+}
+
+/* rewind tampil mendatar 16:9 seperti video referensi */
+.rc-stage.rc-wide {
+    width: min(100vw, calc(100dvh * 16 / 9));
+    height: min(100dvh, calc(100vw * 9 / 16))
+}
+
+.rc-wide .rc-bars-top,
+.rc-wide .rc-close {
+    opacity: .35
+}
+
+.rc-wide .rc-close {
+    top: 3cqw;
+    right: 2cqw
+}
+
+.rc-wide .rc-bars-top {
+    top: 1cqw
+}
+
+.rc-cut {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000
+}
+
+.rc-cut .rc-tile {
+    position: absolute;
+    inset: 0;
+    border-radius: 0
+}
+
+.rc-mosaic {
+    position: absolute;
+    left: 10%;
+    top: 17%;
+    width: 80%;
+    height: 66%
+}
+
+.rc-mosaic g {
+    animation: rc-pop .18s ease-out both
+}
+
+.rc-box {
+    position: absolute;
+    width: 33.4%;
+    height: 33.4%;
+    animation: rc-show .1s ease-out both
+}
+
+.rc-center {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 0 4cqw #0008;
+    animation: rc-grow .34s cubic-bezier(.3, 0, .2, 1) both
+}
+
+.rc-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #fff3b0;
+    mix-blend-mode: screen;
+    animation: rc-flash .28s ease-out both
+}
+
+.rc-cut-outro {
+    animation: rc-gone .3s ease forwards;
+    animation-delay: 2.97s
+}
+
+.rc-cut.rc-next {
+    visibility: hidden
+}
+
+.rc-cut.rc-next,
+.rc-cut.rc-next * {
+    animation: none !important
+}
+
+.rc-held .rc-cut,
+.rc-held .rc-cut * {
+    animation-play-state: paused !important
+}
+
+@keyframes rc-pop {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes rc-show {
+    from {
+        opacity: 0;
+        transform: scale(1.12)
+    }
+}
+
+@keyframes rc-grow {
+    from {
+        opacity: 0;
+        transform: scale(.33)
+    }
+
+    1% {
+        opacity: 1
+    }
+}
+
+@keyframes rc-flash {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes rc-gone {
+    to {
+        opacity: 0
+    }
+}
+
+.rc-opening .rc-btn {
+    margin-top: 6cqw;
+    position: relative;
+    z-index: 3;
+    animation: rc-up .8s .3s both
+}
+
+.rc-next .rc-opening * {
+    animation: none
+}

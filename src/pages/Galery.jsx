@@ -6,8 +6,12 @@ import { supabase } from "../supabaseClient";
 import ImgPost from "../components/imagePost";
 import BtnMakeNote from "../components/MakeNote";
 import { isGuestSession } from "../components/AccessGate";
+import WinterDecor from "../components/WinterDecor";
+import { useSeasonTheme } from "../components/seasonTheme";
 
 import "./css/galery-style.css";
+import "./css/winter-theme.css";
+import "./css/winter-galery.css";
 
 // Fisher-Yates shuffle
 function shuffleArray(arr) {
@@ -56,6 +60,7 @@ function insertItemsRandomly(existing, newItems) {
 export default function Galery() {
   const { slug } = useParams();
   const container = useRef();
+  const theme = useSeasonTheme(); // hook HARUS di dalam komponen
 
   // "journey" -> section lama (journeys + journal_notes + upload)
   // "folder"  -> section baru dari gallery_folder (foto only, tanpa notes/upload)
@@ -85,7 +90,7 @@ export default function Galery() {
 
   useEffect(() => {
     setVisible(!isGuestSession());
-  });
+  }, []);
 
   const fetchGaleryData = useCallback(async () => {
     setLoading(true);
@@ -156,7 +161,10 @@ export default function Galery() {
     const { data: notesData, error: notesError } = await supabase
       .from("journal_notes")
       .select("*")
-      .eq(resolvedType === "journey" ? "journey_id" : "folder_id", resolvedSection.id)
+      .eq(
+        resolvedType === "journey" ? "journey_id" : "folder_id",
+        resolvedSection.id,
+      )
       .order("created_at", { ascending: false });
 
     if (!notesError) noteList = notesData;
@@ -277,7 +285,10 @@ export default function Galery() {
 
     if (error) {
       console.error(error);
-      setNotification({ type: "error", message: "Gagal memuat daftar folder." });
+      setNotification({
+        type: "error",
+        message: "Gagal memuat daftar folder.",
+      });
       return;
     }
 
@@ -305,7 +316,10 @@ export default function Galery() {
       fetchGaleryData();
     } catch (err) {
       console.error(err);
-      setNotification({ type: "error", message: "Gagal memindahkan ke folder." });
+      setNotification({
+        type: "error",
+        message: "Gagal memindahkan ke folder.",
+      });
     } finally {
       setMoving(false);
     }
@@ -389,10 +403,11 @@ export default function Galery() {
   const sectionTitle = isJourney ? section.title : section.folder_title;
   const sectionSubtitle = isJourney
     ? `${section.month_label} ${section.year}`
-    : section.category ?? section.description ?? "";
+    : (section.category ?? section.description ?? "");
 
   return (
-    <>
+    <div className={theme === "winter" ? "theme-winter" : undefined}>
+      {theme === "winter" && <WinterDecor />}
       <div className="top-safety"></div>
       <div className="galery-container" ref={container}>
         {visible && (
@@ -442,8 +457,8 @@ export default function Galery() {
             isJourney
               ? "/journey"
               : folderJourneyTitle
-              ? `/foldergallery/${encodeURIComponent(folderJourneyTitle)}`
-              : "/foldergallery"
+                ? `/foldergallery/${encodeURIComponent(folderJourneyTitle)}`
+                : "/foldergallery"
           }
           className="back-link"
         >
@@ -451,7 +466,9 @@ export default function Galery() {
         </Link>
 
         <h1 className="galery-title">{sectionTitle}</h1>
-        {sectionSubtitle && <p className="galery-subtitle">{sectionSubtitle}</p>}
+        {sectionSubtitle && (
+          <p className="galery-subtitle">{sectionSubtitle}</p>
+        )}
         <p className="galery-tips">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -743,6 +760,6 @@ export default function Galery() {
           {notification.message}
         </div>
       )}
-    </>
+    </div>
   );
 }

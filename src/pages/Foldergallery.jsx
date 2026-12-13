@@ -5,7 +5,11 @@ import CreateFolderModal from "../components/Createfoldermodal";
 import ImgPost from "../components/imagePost";
 import BtnMakeNote from "../components/MakeNote";
 import { isGuestSession } from "../components/AccessGate";
+import WinterDecor from "../components/WinterDecor";
+import { useSeasonTheme } from "../components/seasonTheme";
 import "./css/folder-gallery.css";
+import "./css/winter-theme.css";
+import "./css/winter-folder.css";
 
 function formatFolderDate(isoString) {
   const d = new Date(isoString);
@@ -18,6 +22,7 @@ function isVideoItem(item) {
 
 export default function FolderGallery() {
   const { slug } = useParams(); // opsional: /foldergallery vs /foldergallery/:slug
+  const theme = useSeasonTheme();
 
   const [journey, setJourney] = useState(null); // null = mode "semua folder" (lama)
   const [journeyNotFound, setJourneyNotFound] = useState(false);
@@ -56,7 +61,7 @@ export default function FolderGallery() {
 
   useEffect(() => {
     setVisible(!isGuestSession());
-  });
+  }, []);
 
   // 1) resolve slug -> journey (kalau ada), persis pola Galery.jsx
   useEffect(() => {
@@ -417,7 +422,9 @@ export default function FolderGallery() {
   }
 
   return (
-    <div className="folder-page">
+    <div className={`folder-page${theme === "winter" ? " theme-winter" : ""}`}>
+      {theme === "winter" && <WinterDecor />}
+
       {journey && (
         <Link to="/journey" className="folder-back-link">
           ← Kembali ke Journey
